@@ -101,3 +101,25 @@ Preferred communication style: Simple, everyday language.
 ### Authentication System
 
 Database schema includes user authentication tables with username/password fields, but authentication is not currently implemented in the application routes. The storage layer provides in-memory user management as a placeholder for future PostgreSQL integration.
+
+### Monetization (Google AdSense)
+
+The app includes AdSense ad placements ready for activation:
+
+**Ad Placement Locations:**
+- Top banner (below filters, above content grid)
+- In-feed ads (after every 6 trending cards)
+- Footer banner (above footer text)
+
+**How to Activate Ads:**
+1. Apply for Google AdSense at https://adsense.google.com
+2. Once approved, get your Publisher ID (format: `ca-pub-XXXXXXXXXX`)
+3. Create ad units in AdSense dashboard for each placement
+4. Add the environment variable: `VITE_ADSENSE_CLIENT_ID=ca-pub-XXXXXXXXXX`
+5. Update ad slot values in AdBanner components with your actual slot IDs
+
+**Files:**
+- `client/src/components/AdBanner.tsx` - Reusable ad component with placeholder fallback
+- `client/index.html` - AdSense script loaded in head
+
+**Note:** Until configured, placeholder boxes will display showing "Ad Space" with setup instructions.

@@ -5,6 +5,7 @@ import { TrendingCard } from "@/components/TrendingCard";
 import { FilterPills } from "@/components/FilterPills";
 import { LoadingSkeleton } from "@/components/LoadingSkeleton";
 import { EmptyState } from "@/components/EmptyState";
+import { AdBanner } from "@/components/AdBanner";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
@@ -116,16 +117,40 @@ export default function Home() {
         ) : filteredItems.length === 0 ? (
           <EmptyState filter={filter} onRefresh={handleRefresh} />
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredItems.map((item) => (
-              <TrendingCard key={item.id} item={item} />
-            ))}
-          </div>
+          <>
+            <AdBanner 
+              slot="top-banner" 
+              format="horizontal" 
+              className="mb-6 h-24" 
+            />
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {filteredItems.map((item, index) => (
+                <>
+                  <TrendingCard key={item.id} item={item} />
+                  {(index + 1) % 6 === 0 && index < filteredItems.length - 1 && (
+                    <div key={`ad-${index}`} className="col-span-1 md:col-span-2 lg:col-span-3">
+                      <AdBanner 
+                        slot="in-feed" 
+                        format="horizontal" 
+                        className="h-24" 
+                      />
+                    </div>
+                  )}
+                </>
+              ))}
+            </div>
+          </>
         )}
       </main>
 
       <footer className="border-t border-border mt-16">
         <div className="max-w-7xl mx-auto px-6 md:px-8 py-6">
+          <AdBanner 
+            slot="footer-banner" 
+            format="horizontal" 
+            className="mb-6 h-24" 
+          />
           <p className="text-center text-sm text-muted-foreground">
             Real-time trending content from Reddit, Hacker News, and Twitter
           </p>
