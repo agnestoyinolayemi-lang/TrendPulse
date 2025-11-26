@@ -18,9 +18,10 @@ export default function Home() {
   const [filter, setFilter] = useState<FilterOption>("all");
   const [autoRefresh, setAutoRefresh] = useState(false);
 
-  const { data, isLoading, refetch, isFetching } = useQuery<TrendingResponse>({
-    queryKey: ["/api/trending", filter],
+  const { data, isLoading, refetch, isFetching, error, isError } = useQuery<TrendingResponse>({
+    queryKey: ["/api/trending"],
     refetchInterval: autoRefresh ? 30000 : false,
+    retry: 2,
   });
 
   const filteredItems = data?.items.filter((item) => {
@@ -93,6 +94,25 @@ export default function Home() {
 
         {isLoading ? (
           <LoadingSkeleton />
+        ) : isError ? (
+          <div className="flex flex-col items-center justify-center py-16 px-6 text-center" data-testid="error-state">
+            <div className="w-16 h-16 rounded-full bg-destructive/10 flex items-center justify-center mb-6">
+              <TrendingUp className="w-8 h-8 text-destructive" />
+            </div>
+            
+            <h3 className="text-2xl font-semibold mb-2 text-foreground">
+              Failed to load trending content
+            </h3>
+            
+            <p className="text-muted-foreground mb-6 max-w-md">
+              Unable to fetch trending content at the moment. This might be due to network issues or API rate limits. Please try again.
+            </p>
+
+            <Button onClick={handleRefresh} variant="outline" data-testid="button-refresh-error">
+              <RefreshCw className={`w-4 h-4 mr-2 ${isFetching ? "animate-spin" : ""}`} />
+              Try Again
+            </Button>
+          </div>
         ) : filteredItems.length === 0 ? (
           <EmptyState filter={filter} onRefresh={handleRefresh} />
         ) : (
